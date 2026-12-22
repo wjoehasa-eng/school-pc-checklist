@@ -1,0 +1,16 @@
+{
+  "name": "교실 PC 세팅",
+  "short_name": "PC 세팅",
+  "description": "신학기 세팅 · 학년말 정리 · 도구 챙기기 — 매년 반복되는 교실 PC 세팅 체크리스트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F6",
+  "theme_color": "#3182F6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

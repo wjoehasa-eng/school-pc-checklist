@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>교실 PC 세팅</title>
+<meta name="theme-color" content="#3182F6">
+<meta name="description" content="신학기 세팅 · 학년말 정리 · 도구 챙기기 — 매년 반복되는 교실 PC 세팅 체크리스트">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PC 세팅">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F2F4F6;--card:#FFFFFF;--text:#191F28;--sub:#6B7684;--mute:#8B95A1;
+  --line:#E5E8EB;--line2:#EEF1F4;--blue:#3182F6;--blue-dark:#1B64DA;--blue-soft:#E8F3FF;
+  --green:#10B981;--red:#F04452;--amber:#F59E0B;
+  --shadow:0 2px 12px rgba(25,31,40,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh}
+body.no-scroll{overflow:hidden}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+#app{max-width:780px;margin:0 auto;padding:20px 16px 112px}
+@media (min-width:768px){#app{padding:36px 24px 120px}}
+
+/* ── 상단바 ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-logo{width:46px;height:46px;border-radius:14px;flex:none;box-shadow:0 4px 12px rgba(49,130,246,.25);display:block}
+.brand-text{min-width:0}
+.brand-text h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.brand-text p{margin:3px 0 0;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){
+  .brand-text p{display:none}
+  .brand{gap:10px}
+  .brand-logo{width:40px;height:40px;border-radius:12px}
+  .brand-text h1{font-size:18.5px}
+  .top-actions{gap:6px}
+  .year-pill select{padding:8px 28px 8px 12px;font-size:14px}
+  .icon-btn{width:40px;height:40px}
+}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.year-pill{position:relative;display:flex;align-items:center}
+.year-pill select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 32px 9px 14px;font-size:14.5px;font-weight:700;color:var(--text);cursor:pointer;outline:none;font-family:inherit}
+.year-pill select:focus-visible{border-color:var(--blue)}
+.year-pill svg{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;pointer-events:none;color:var(--sub)}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .15s}
+.icon-btn:hover{background:#F7F9FB}
+.icon-btn svg{width:20px;height:20px;color:#4E5968}
+
+/* ── 탭 ── */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E7EAEE;border-radius:16px;padding:4px;margin-top:18px}
+.tab{border:0;background:transparent;border-radius:12px;padding:11px 4px;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s;letter-spacing:-.01em}
+.tab.active{background:var(--card);color:var(--text);box-shadow:0 2px 6px rgba(25,31,40,.08)}
+@media (max-width:360px){.tab{font-size:13px;padding:10px 2px}}
+
+.season-row{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.season{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue-dark);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;flex:none}
+.season svg{width:14px;height:14px}
+.season-desc{font-size:13.5px;color:var(--sub);letter-spacing:-.01em}
+
+/* ── 진행률 ── */
+.progress-card{background:var(--card);border-radius:20px;padding:20px 22px;margin-top:14px;box-shadow:var(--shadow)}
+.progress-head{display:flex;align-items:flex-end;justify-content:space-between}
+.progress-label{font-size:12.5px;font-weight:600;color:var(--sub)}
+.progress-count{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.progress-count .slash{color:#C5CCD4;font-weight:600}
+.progress-pct{font-size:26px;font-weight:800;color:var(--blue);letter-spacing:-.02em;line-height:1.15}
+.bar{height:10px;border-radius:999px;background:#E9EDF1;margin-top:16px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:var(--blue);transition:width .3s cubic-bezier(.2,.7,.3,1)}
+.progress-card.complete .progress-pct{color:var(--green)}
+.progress-card.complete .bar-fill{background:var(--green)}
+
+/* ── 필터 칩 ── */
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s,border-color .15s}
+.chip .chip-n{font-size:12px;font-weight:700;color:var(--mute)}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.active .chip-n{color:rgba(255,255,255,.85)}
+
+/* ── 목록 ── */
+.list-card{background:var(--card);border-radius:20px;margin-top:12px;box-shadow:var(--shadow);overflow:hidden}
+.row + .row{border-top:1px solid var(--line2)}
+.row-main{display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:60px}
+.check{width:26px;height:26px;border-radius:50%;border:2px solid #C9D0D8;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s,transform .1s}
+.check:active{transform:scale(.9)}
+.check svg{width:14px;height:14px;color:#fff;opacity:0;transition:opacity .12s}
+.row.done .check{background:var(--blue);border-color:var(--blue)}
+.row.done .check svg{opacity:1}
+.row-open{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;font-size:15.5px;font-weight:600;color:var(--text);letter-spacing:-.01em;line-height:1.4}
+.title-text{min-width:0;overflow-wrap:anywhere}
+.row.done .title-text{color:#A2ACB8;text-decoration:line-through;text-decoration-color:#C9D0D8;text-decoration-thickness:1.5px}
+.tag{flex:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:#EEF1F4;color:#6B7684;line-height:1.3;white-space:nowrap;letter-spacing:0}
+.tag.t-blue{background:#E8F3FF;color:#1B64DA}
+.tag.t-red{background:#FFEAEC;color:#D63A47}
+.tag.t-violet{background:#F1EBFF;color:#7C4DE8}
+.tag.t-teal{background:#E2F7F3;color:#0E9384}
+.tag.t-indigo{background:#E9EEFF;color:#4A63D8}
+.tag.t-green{background:#E6F7EC;color:#2B9A55}
+.tag.t-amber{background:#FFF3E0;color:#C57400}
+.tag.t-navy{background:#E8ECF7;color:#475A8C}
+.tag.t-gray{background:#EEF1F4;color:#6B7684}
+.chev{width:18px;height:18px;flex:none;color:#B0B8C1;transition:transform .2s;margin-left:auto}
+.row.open .chev{transform:rotate(180deg)}
+.row-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+.row.open .row-body{grid-template-rows:1fr}
+.row-body-inner{overflow:hidden;min-height:0}
+.row-body-pad{padding:2px 16px 16px}
+
+.guide{background:#F7F8FA;border-radius:14px;padding:14px 15px;font-size:14px;line-height:1.68;color:#3E4854;letter-spacing:-.01em}
+.guide a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(49,130,246,.3)}
+.guide code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12.5px;background:#E9EEF4;color:#2C3A4B;padding:1.5px 6px;border-radius:6px;word-break:break-word}
+.guide strong{color:var(--text);font-weight:700}
+.g-h{font-size:13px;font-weight:800;color:var(--text);margin:14px 0 6px;letter-spacing:-.01em}
+.g-h:first-child{margin-top:0}
+.g-p{margin:6px 0;font-size:14px}
+.g-li{position:relative;padding-left:14px;margin:4px 0}
+.g-li::before{content:'';position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.g-li.step{padding-left:0}
+.g-li.step::before{display:none}
+.guide-empty{background:#F7F8FA;border-radius:14px;padding:14px 15px;font-size:13.5px;color:var(--sub)}
+.linkish{border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;padding:0;font-size:13.5px;text-decoration:underline}
+
+.cmds{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.cmd{display:flex;align-items:center;gap:10px;background:#F1F4F8;border:1px solid #E3E8EF;border-radius:12px;padding:9px 10px 9px 13px}
+.cmd code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12.5px;line-height:1.5;color:#2B3847;white-space:pre-wrap;word-break:break-all}
+.copy-btn{flex:none;border:0;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:8px 11px;border-radius:9px;cursor:pointer;transition:background .15s}
+.copy-btn:active{transform:scale(.96)}
+.copy-btn.copied{background:var(--green)}
+
+.link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:13.5px;font-weight:700;color:var(--text);text-decoration:none}
+.link-btn .arrow{color:var(--blue)}
+.link-btn:hover{background:#F7F9FB}
+
+.row-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}
+.mini:hover{background:#F7F9FB}
+.mini.danger{color:var(--red);border-color:#FFD4D8}
+
+.empty{text-align:center;color:var(--sub);font-size:14px;line-height:1.7;padding:44px 16px;background:var(--card);border-radius:20px;margin-top:12px;box-shadow:var(--shadow)}
+.empty b{color:var(--text)}
+
+.sync-foot{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:18px;font-size:12.5px;color:var(--mute);text-align:center;padding:0 8px}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#B0B8C1;flex:none}
+.sync-dot.ok{background:var(--green)}
+.sync-dot.syncing{background:var(--blue)}
+.sync-dot.offline{background:var(--amber)}
+
+/* ── 플로팅 추가 버튼 ── */
+.fab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;padding:15px 21px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 8px 24px rgba(49,130,246,.38);transition:transform .12s,background .15s}
+.fab:hover{background:var(--blue-dark)}
+.fab:active{transform:scale(.96)}
+.fab .plus{font-size:19px;line-height:1;margin-top:-2px}
+@media (min-width:812px){.fab{right:calc((100vw - 780px)/2 + 24px)}}
+
+/* ── 오버레이·시트 ── */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s ease}
+.overlay.center{align-items:center;padding:20px;z-index:60}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:780px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));animation:slideUp .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:768px){.overlay:not(.center){align-items:center;padding:24px}.sheet{border-radius:24px;max-width:560px;max-height:86vh}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.x-btn{width:34px;height:34px;border-radius:50%;border:0;background:#F2F4F6;color:var(--sub);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+.form{display:flex;flex-direction:column}
+.f-label{font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 7px}
+.f-label:first-child{margin-top:0}
+.f-opt{font-weight:500;color:var(--mute);font-size:12px}
+.f-input{width:100%;border:1.5px solid transparent;background:#F2F4F6;border-radius:14px;padding:13px 14px;font-size:15px;color:var(--text);outline:none;transition:border-color .15s,background .15s;font-family:inherit;line-height:1.45}
+.f-input::placeholder{color:#9AA4B0}
+.f-input:focus{border-color:var(--blue);background:#fff}
+.f-textarea{min-height:112px;resize:vertical}
+#fCmd{min-height:78px}
+.f-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E7EAEE;border-radius:14px;padding:4px}
+.seg-btn{border:0;background:transparent;border-radius:10px;padding:10px 4px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
+.seg-btn.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F7F8FA;border-radius:14px;padding:10px 12px;margin-top:14px}
+.order-label{font-size:13px;font-weight:700;color:var(--sub)}
+.order-label span{color:var(--text);margin-left:4px}
+.order-btns{display:flex;gap:6px}
+.sheet-foot{display:flex;align-items:center;gap:8px;margin-top:18px}
+.sheet-foot .spacer{flex:1}
+
+.btn{border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s;line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn.small{padding:10px 13px;font-size:13px;border-radius:12px}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-dark)}
+.btn.ghost{background:#F2F4F6;color:var(--text)}
+.btn.ghost:hover{background:#E8EBEE}
+.btn.danger-solid{background:var(--red);color:#fff}
+.btn.danger{background:transparent;color:var(--red)}
+.btn.danger-outline{background:#fff;border:1px solid #FFD4D8;color:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* ── 설정 ── */
+.settings-sheet{max-width:540px}
+.s-card{background:#F7F8FA;border-radius:16px;padding:16px;margin-top:10px}
+.s-title{font-size:14px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.badge-mini{font-size:11px;font-weight:700;background:var(--blue-soft);color:var(--blue-dark);padding:2px 7px;border-radius:7px}
+.s-status{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.s-card .f-label{margin-top:12px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.inline-copy{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.inline-copy .f-input{flex:1;min-width:0;font-size:12.5px;padding:11px 12px;background:#fff}
+.inline-copy .btn{flex:none}
+.hint{margin:9px 0 0;font-size:12px;line-height:1.55;color:var(--mute);word-break:keep-all}
+.hint b{color:var(--sub)}
+.app-meta{text-align:center;font-size:12px;color:var(--mute);margin-top:16px}
+
+/* ── 대화상자·토스트 ── */
+.dialog{background:#fff;border-radius:22px;padding:24px 22px 18px;width:100%;max-width:370px;animation:popIn .18s ease;margin:0 auto}
+@keyframes popIn{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}
+.dialog h3{margin:0 0 8px;font-size:17.5px;font-weight:800;letter-spacing:-.02em}
+.dialog p{margin:0;font-size:14px;line-height:1.6;color:var(--sub);word-break:keep-all}
+.dialog .f-input{margin-top:14px}
+.dialog-btns{display:flex;gap:8px;margin-top:20px}
+.dialog-btns .btn{flex:1;padding:13px 10px;font-size:15px}
+
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:rgba(25,31,40,.92);color:#fff;font-size:13.5px;font-weight:600;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="icon-192.png" alt="" width="46" height="46">
+      <div class="brand-text">
+        <h1>교실 PC 세팅</h1>
+        <p>매년 반복되는 교실 PC 세팅 체크리스트</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="year-pill">
+        <select id="yearSelect" aria-label="연도 선택"></select>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="설정" title="설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="구분">
+    <button class="tab" type="button" role="tab" data-tab="new">신학기 세팅</button>
+    <button class="tab" type="button" role="tab" data-tab="end">학년말 정리</button>
+    <button class="tab" type="button" role="tab" data-tab="tools">도구 챙기기</button>
+  </nav>
+
+  <div class="season-row">
+    <span class="season">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span id="seasonDate">2월 14일</span>
+    </span>
+    <span class="season-desc" id="seasonDesc"></span>
+  </div>
+
+  <section class="progress-card" id="progressCard" aria-label="진행률">
+    <div class="progress-head">
+      <div>
+        <div class="progress-label">완료</div>
+        <div class="progress-count"><span id="doneCount">0</span><span class="slash"> / </span><span id="totalCount">0</span></div>
+      </div>
+      <div class="progress-pct" id="progressPct">0%</div>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <div class="chips" id="chips" aria-label="필터">
+    <button class="chip active" type="button" data-filter="all">전체 <span class="chip-n" id="cntAll">0</span></button>
+    <button class="chip" type="button" data-filter="todo">남은 것 <span class="chip-n" id="cntTodo">0</span></button>
+    <button class="chip" type="button" data-filter="done">완료 <span class="chip-n" id="cntDone">0</span></button>
+  </div>
+
+  <main id="list" class="list-card" aria-live="polite" hidden></main>
+  <div id="emptyState" class="empty" hidden></div>
+
+  <div class="sync-foot"><span class="sync-dot" id="syncDot"></span><span id="syncText">이 기기에만 저장 중</span></div>
+</div>
+
+<button id="addFab" class="fab" type="button" aria-label="항목 추가"><span class="plus">+</span> 항목 추가</button>
+
+<!-- 항목 추가/수정 시트 -->
+<div class="overlay" id="itemOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="itemSheetTitle">
+    <div class="sheet-head">
+      <h2 id="itemSheetTitle">항목 추가</h2>
+      <button class="x-btn" type="button" data-close="itemOverlay" aria-label="닫기">✕</button>
+    </div>
+    <div class="form">
+      <label class="f-label" for="fTitle">제목</label>
+      <input id="fTitle" class="f-input" type="text" placeholder="예: 크롬 기본 브라우저 설정" maxlength="120" autocomplete="off">
+      <div class="f-label">탭</div>
+      <div class="seg" id="fTabSeg" role="radiogroup" aria-label="탭 선택">
+        <button type="button" class="seg-btn" data-etab="new">신학기 세팅</button>
+        <button type="button" class="seg-btn" data-etab="end">학년말 정리</button>
+        <button type="button" class="seg-btn" data-etab="tools">도구 챙기기</button>
+      </div>
+      <label class="f-label" for="fTag">태그 <span class="f-opt">(선택)</span></label>
+      <input id="fTag" class="f-input" type="text" list="tagList" placeholder="필수, 보안, 백업 …" maxlength="12" autocomplete="off">
+      <datalist id="tagList"></datalist>
+      <label class="f-label" for="fGuide">가이드 <span class="f-opt">(선택)</span></label>
+      <textarea id="fGuide" class="f-input f-textarea" placeholder="단계별 안내를 적어 주세요.&#10;## 소제목  ·  - 목록  ·  1) 단계  ·  **굵게**  ·  `코드`  ·  [링크](https://...)"></textarea>
+      <label class="f-label" for="fCmd">명령어 <span class="f-opt">(선택 · 한 줄에 명령 하나씩, 각각 복사 버튼이 붙어요)</span></label>
+      <textarea id="fCmd" class="f-input f-textarea f-mono" placeholder="예: winget install ..."></textarea>
+      <label class="f-label" for="fLink">참고 링크 <span class="f-opt">(선택)</span></label>
+      <input id="fLink" class="f-input" type="url" inputmode="url" placeholder="https://" autocomplete="off">
+      <div class="order-row" id="orderRow" hidden>
+        <div class="order-label">순서 <span id="orderPos">1 / 1</span></div>
+        <div class="order-btns">
+          <button type="button" class="btn ghost small" id="moveUpBtn">↑ 위로</button>
+          <button type="button" class="btn ghost small" id="moveDownBtn">↓ 아래로</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn danger small" id="itemDeleteBtn" hidden>삭제</button>
+      <div class="spacer"></div>
+      <button type="button" class="btn ghost" data-close="itemOverlay">취소</button>
+      <button type="button" class="btn primary" id="itemSaveBtn">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 설정 -->
+<div class="overlay center" id="settingsOverlay" hidden>
+  <div class="sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">설정</h2>
+      <button class="x-btn" type="button" data-close="settingsOverlay" aria-label="닫기">✕</button>
+    </div>
+    <section class="s-card">
+      <div class="s-title">구글 시트 동기화</div>
+      <div class="s-status"><span class="sync-dot" id="setDot"></span><span id="setStatusText">…</span></div>
+      <label class="f-label" for="execInput">Apps Script 웹 앱 주소 (/exec)</label>
+      <input id="execInput" class="f-input f-mono" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="btn-row">
+        <button type="button" class="btn primary small" id="saveExecBtn">저장하고 연결</button>
+        <button type="button" class="btn ghost small" id="syncNowBtn">지금 동기화</button>
+      </div>
+      <p class="hint">비공개 시트에 붙인 Apps Script를 <b>나(본인)</b>로 실행 · <b>모든 사용자</b> 액세스로 배포한 /exec 주소를 넣어 주세요. 주소는 이 기기에만 저장돼요.</p>
+    </section>
+    <section class="s-card">
+      <div class="s-title">포털에 넣을 연결 주소 <span class="badge-mini">#s=</span></div>
+      <div class="inline-copy">
+        <input id="hashLinkInput" class="f-input f-mono" type="text" readonly aria-label="연결 주소">
+        <button type="button" class="btn ghost small" id="copyHashBtn">복사</button>
+      </div>
+      <p class="hint">이 주소로 열면 /exec 주소가 자동으로 저장되어, 포털에 넣어 두어도 연결이 풀리지 않아요.</p>
+    </section>
+    <section class="s-card">
+      <div class="s-title">백업</div>
+      <div class="btn-row">
+        <button type="button" class="btn ghost small" id="exportBtn">JSON 내보내기</button>
+        <button type="button" class="btn ghost small" id="importBtn">JSON 가져오기</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="hint">항목·가이드·연도별 체크를 파일 하나로 저장하고 다른 기기에서 불러올 수 있어요.</p>
+    </section>
+    <section class="s-card">
+      <div class="s-title">초기화</div>
+      <div class="btn-row">
+        <button type="button" class="btn danger-outline small" id="resetYearBtn">올해 체크만 초기화</button>
+        <button type="button" class="btn danger-outline small" id="resetAllBtn">이 기기 데이터 초기화</button>
+      </div>
+      <p class="hint">‘올해 체크만 초기화’는 선택한 연도의 체크 표시만 지워요. 항목과 가이드는 그대로 남아요.</p>
+    </section>
+    <div class="app-meta"><span id="appVersion">v1.0.0</span> · 교실 PC 세팅</div>
+  </div>
+</div>
+
+<!-- 확인 대화상자 -->
+<div class="overlay center" id="confirmOverlay" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+    <h3 id="confirmTitle">확인</h3>
+    <p id="confirmMsg"></p>
+    <div class="dialog-btns">
+      <button type="button" class="btn ghost" id="confirmCancelBtn">취소</button>
+      <button type="button" class="btn danger-solid" id="confirmOkBtn">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 연도 추가 -->
+<div class="overlay center" id="yearOverlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="yearTitle">
+    <h3 id="yearTitle">새 연도 추가</h3>
+    <p>체크를 새로 시작할 연도를 입력하세요.</p>
+    <input id="newYearInput" class="f-input" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2029" autocomplete="off">
+    <div class="dialog-btns">
+      <button type="button" class="btn ghost" data-close="yearOverlay">취소</button>
+      <button type="button" class="btn primary" id="yearAddBtn">추가</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var APP_VERSION = '1.0.0';
+  var TABS = [
+    { key: 'new', label: '신학기 세팅', date: '2월 14일', desc: '새 학년도 시작 전, 교실 PC 한 번에 세팅하기' },
+    { key: 'end', label: '학년말 정리', date: '12월 31일', desc: '학년말, 개인정보 흔적 없이 깔끔하게 정리하기' },
+    { key: 'tools', label: '도구 챙기기', date: '12월 31일', desc: '돌려받을 장비와 단자 챙겨 나오기' }
+  ];
+  var DEFAULT_YEARS = ['2026', '2027', '2028'];
+  var DEFAULT_YEAR = '2027';
+  var LS = { exec: 'spc_exec_v1', items: 'spc_items_v1', checks: 'spc_checks_v1', years: 'spc_years_v1', year: 'spc_year_v1', tab: 'spc_tab_v1', filter: 'spc_filter_v1', queue: 'spc_queue_v1', lastSync: 'spc_lastsync_v1' };
+  var TAG_STYLE = { '필수': 't-blue', '보안': 't-red', '백업': 't-violet', '연동': 't-teal', '효율': 't-indigo', '수업': 't-green', '설정': 't-gray', '선택': 't-gray', '자동화': 't-amber', '정리': 't-gray', '마무리': 't-navy', '기기': 't-blue', '동글': 't-teal' };
+
+  /* 시드 항목 (비공개 구글 시트와 같은 내용 — 공개 저장소용으로 정제됨) */
+  var SEED_ITEMS = /*__SEED_ITEMS__*/[
+ {
+  "id": "new-01",
+  "tab": "new",
+  "title": "스트림덱 설치 및 프로필 복원",
+  "tag": "필수",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 1,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-02",
+  "tab": "new",
+  "title": "구글 드라이브 설치 (외장하드 경로 세팅)",
+  "tag": "필수",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 2,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-03",
+  "tab": "new",
+  "title": "GOE메신저 저장 폴더 변경 (외장하드)",
+  "tag": "백업",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 3,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-04",
+  "tab": "new",
+  "title": "삼성 플로우 설치",
+  "tag": "연동",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 4,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-05",
+  "tab": "new",
+  "title": "윈도우+L 계정 분리 및 권한 설정",
+  "tag": "보안",
+  "guide": "## 계정 분리 (netplwiz)\n1) `Win + R` → `netplwiz` 실행\n2) 공용 계정과 내 관리자 계정 분리\n3) 공용 계정 선택 → `속성 → 그룹 등록`\n4) `표준 사용자`로 변경\n\n## 주의\n- 평소엔 화면만 따로 보이지만 **두 계정 모두 Administrators면 다른 계정 폴더에 접근할 수 있음**\n- 공용 계정을 표준 사용자로 바꾸면 전담·방과후 선생님이나 전산실이 공용 계정에서 프로그램을 설치할 때 **관리자 암호(UAC) 창**이 뜸\n- `D:\\` 드라이브는 기본적으로 공용 창고 → 개인 파일은 `C:\\Users\\내계정` 안에 보관",
+  "cmd": "",
+  "link": "",
+  "sort": 5,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-06",
+  "tab": "new",
+  "title": "Search Everything + Q-Dir 설치",
+  "tag": "효율",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 6,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-07",
+  "tab": "new",
+  "title": "웨일 브라우저 설치 및 로그인",
+  "tag": "필수",
+  "guide": "- `설정 → 개인정보 보호 → 공용 PC로 설정`이 **OFF**인지 확인해야 로그인이 유지됨\n- 금융·증권 등 민감한 계정은 로그인 유지 비추천",
+  "cmd": "",
+  "link": "",
+  "sort": 7,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-08",
+  "tab": "new",
+  "title": "블루투스 · 파워포인트 프로젝터 설정",
+  "tag": "수업",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 8,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-09",
+  "tab": "new",
+  "title": "옵시디언 설치 및 볼트 경로 연결",
+  "tag": "필수",
+  "guide": "- 2번 구글 드라이브 동기화 경로와 옵시디언 볼트 경로가 같은지 연결 확인",
+  "cmd": "",
+  "link": "",
+  "sort": 9,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-10",
+  "tab": "new",
+  "title": "메모장 자동 저장 해제 세팅",
+  "tag": "설정",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 10,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-11",
+  "tab": "new",
+  "title": "Free Alarm Clock 설치",
+  "tag": "수업",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 11,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-12",
+  "tab": "new",
+  "title": "Sandboxie-Plus 설치",
+  "tag": "보안",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 12,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-13",
+  "tab": "new",
+  "title": "UpNote 설치 (사용 여부 확인)",
+  "tag": "선택",
+  "guide": "- 옵시디언과 역할이 겹치면 생략 가능",
+  "cmd": "",
+  "link": "",
+  "sort": 13,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-14",
+  "tab": "new",
+  "title": "카카오톡 PC 저장 폴더 외장하드로 변경",
+  "tag": "백업",
+  "guide": "- 3번 GOE메신저와 세트로 외장하드 경로로 지정",
+  "cmd": "",
+  "link": "",
+  "sort": 14,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-15",
+  "tab": "new",
+  "title": "스마트 플러그 & 원격 부팅 세팅",
+  "tag": "자동화",
+  "guide": "## 1. BIOS — 전원이 들어오면 자동 켜짐\nPC 켜지자마자 `Del` / `F2` 연타 (또는 `Shift` + 다시 시작 → 문제 해결 → 고급 옵션 → UEFI 펌웨어 설정)\n- ASUS: `Advanced → APM Configuration → Restore AC Power Loss → Power On`\n- GIGABYTE: `Settings → Platform Power → AC Back → Always On`\n- MSI: `Settings → Advanced → Power Management Setup → Restore after AC Power Loss → Power On`\n- ASRock: `Advanced → Chipset Configuration → Restore on AC/Power Loss → Power On`\n- 삼성·LG·HP·레노버: `Power/Advanced → After Power Loss / AC Power Recovery → Power On`\n- 저장: `F10 → Save & Exit`\n\n## 2. 윈도우 — 빠른 시작 끄기\n`제어판 → 전원 옵션 → 전원 단추 작동 설정 → 현재 사용할 수 없는 설정 변경 → 빠른 시작 켜기` 체크 해제\n\n## 3. 타포 플러그\n2.4GHz Wi-Fi 연결 → PC 정상 종료 후 10초 뒤 플러그 OFF → ON 테스트\n\n## 4. 구글 원격 데스크톱\n구글 원격 데스크톱 설치 (로그인 비밀번호는 영문·숫자 또는 숫자 PIN 권장)",
+  "cmd": "",
+  "link": "",
+  "sort": 15,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "new-16",
+  "tab": "new",
+  "title": "외장하드 공용 계정 차단 (기본 권한 유지 + 1개 계정만 거부)",
+  "tag": "보안",
+  "guide": "## 사전 확인 (필수)\n- 외장하드가 `NTFS` 포맷인지 확인 (우클릭 → 속성 → 일반; 보안 탭이 보이면 OK)\n- `Win + R` → `netplwiz`에서 **차단할 공용 계정이 표준 사용자**인지 확인 (관리자면 거부를 직접 풀 수 있음)\n- **기본 허용 권한(`Everyone`, `Authenticated Users`, `Users`, `SYSTEM`, `Administrators`)은 절대 지우지 마세요!** (유지해야 내 계정·구글 드라이브·카톡·다른 PC에서 즉시 열림)\n\n## 공용 계정 1개만 거부 (1초 컷)\n1) 외장하드 우클릭 → `속성 → 보안 → 고급(V)`\n2) 왼쪽 아래 `추가(D)` → `보안 주체 선택` → 차단할 **공용 계정 이름** 입력 → `이름 확인` → `확인`\n3) **유형**: `거부` 선택 (기본값 허용 아님! 꼭 확인)\n4) **적용 대상**: `이 폴더만` 선택 (하위 파일 수십만 개 훑느라 오래 걸리는 것 방지)\n5) **기본 권한**: `모든 권한` 체크 → `확인` → `적용(A)` → 보안 경고 `예` → `확인`\n6) (선택 보강) 정말 중요한 최상위 폴더 2~3개에도 똑같이 `이 폴더만` 거부 적용 (주소창 직접 입력 우회까지 차단)\n\n## 꼭 알아둘 주의점 4가지\n- 순간복구 프로그램이나 공용 계정 삭제 후 재생성 시 SID가 바뀌어 거부가 풀릴 수 있음\n- 물리적으로 뽑아 다른 PC에 꽂으면 열림 (다른 PC에서 즉시 사용 조건과의 트레이드오프)\n- 드라이브 문자는 앞쪽(D/E) 대신 뒤쪽(H/Z)으로 고정 권장\n- 구글 드라이브·카톡·윈도우 인덱싱은 본인/SYSTEM 권한이라 영향 없음\n\n## 만약 기본 권한을 잘못 지웠을 때 (CMD 관리자 권한 복원)\n- PowerShell이 아닌 **명령 프롬프트(CMD) 관리자 권한**에서 실행 (`계속` 팝업 0번)\n- 루트만 복원(1초): 아래 1번 명령 — `H:`는 실제 외장하드 드라이브 문자로 바꿔 실행\n- 하위 파일 전체 복원: 아래 2번 명령 (`Everyone` 인식 실패 시 3번 `*S-1-1-0` 사용)",
+  "cmd": "icacls H:\\ /grant Everyone:(OI)(CI)F\nicacls H:\\ /grant Everyone:(OI)(CI)F /T /C /Q\nicacls H:\\ /grant *S-1-1-0:(OI)(CI)F /T /C /Q",
+  "link": "",
+  "sort": 16,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 19:20:00"
+ },
+ {
+  "id": "end-01",
+  "tab": "end",
+  "title": "구글 드라이브 계정 연결 해제",
+  "tag": "필수",
+  "guide": "",
+  "cmd": "",
+  "link": "https://blog.naver.com/intothelee/223357670890",
+  "sort": 1,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-02",
+  "tab": "end",
+  "title": "메신저·중요 메시지 백업하기",
+  "tag": "백업",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 2,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-03",
+  "tab": "end",
+  "title": "연구실 GPKI 인증서 삭제",
+  "tag": "보안",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 3,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-04",
+  "tab": "end",
+  "title": "옵시디언·클로드 CLI 흔적 완전 삭제",
+  "tag": "보안",
+  "guide": "## 1. PowerShell 환경 변수 삭제\nAPI 키가 사용자 환경 변수에 남아 있다면 첫 번째 명령을 실행\n\n## 2. 설정 폴더 삭제\n`C:\\Users\\내계정\\.claude` (및 `.anthropic`) 폴더를 통째로 삭제\n→ 로컬 옵시디언 볼트 폴더도 함께 삭제\n\n## 3. CLI 프로그램 삭제\nnpm 전역 패키지 제거 (세 번째 명령)\n\n## 4. 킬 스위치\n[Anthropic Console](https://console.anthropic.com/)에서 사용하던 API Key 폐기(Revoke)",
+  "cmd": "[System.Environment]::SetEnvironmentVariable('ANTHROPIC_API_KEY', $null, 'User')\nRemove-Item -Recurse -Force \"$env:USERPROFILE\\.claude\",\"$env:USERPROFILE\\.anthropic\" -ErrorAction SilentlyContinue\nnpm uninstall -g @anthropic-ai/claude-code",
+  "link": "https://console.anthropic.com/",
+  "sort": 4,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-05",
+  "tab": "end",
+  "title": "UpNote 로그아웃 및 삭제",
+  "tag": "정리",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 5,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-06",
+  "tab": "end",
+  "title": "스트림덱 프로필 백업 (.streamDeckProfile)",
+  "tag": "백업",
+  "guide": "- 실행파일 백업뿐 아니라 프로필 내보내기(`.streamDeckProfile`)로 백업하기\n- 텍스트 매크로에 비밀번호 등이 들어 있으면 삭제",
+  "cmd": "",
+  "link": "",
+  "sort": 6,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-07",
+  "tab": "end",
+  "title": "피클(Pickle) 관련 파일·로그인 삭제",
+  "tag": "보안",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 7,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-08",
+  "tab": "end",
+  "title": "웨일·엣지·크롬 로그아웃 및 비밀번호/쿠키 삭제",
+  "tag": "보안",
+  "guide": "- 구글·네이버·GitHub·AI(제미나이·클로드·GPT) 세션 종료\n- 저장된 비밀번호·자동완성·방문기록 삭제",
+  "cmd": "",
+  "link": "",
+  "sort": 8,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-09",
+  "tab": "end",
+  "title": "삼성 플로우 · 카카오톡 PC 연결 해제 및 로그아웃",
+  "tag": "보안",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 9,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "end-10",
+  "tab": "end",
+  "title": "바탕화면·다운로드·문서·휴지통 비우기 & 스마트 플러그 회수",
+  "tag": "마무리",
+  "guide": "- 학생 명단·개인 파일 잔여 확인\n- 블루투스 기기 페어링 해제\n- Free Alarm Clock·Sandboxie 정리\n- 필요 시 BIOS `Power Off` 원복",
+  "cmd": "",
+  "link": "",
+  "sort": 10,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "tools-01",
+  "tab": "tools",
+  "title": "스마트 플러그",
+  "tag": "기기",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 1,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "tools-02",
+  "tab": "tools",
+  "title": "스트림덱",
+  "tag": "기기",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 2,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "tools-03",
+  "tab": "tools",
+  "title": "블루투스 단자",
+  "tag": "동글",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 3,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "tools-04",
+  "tab": "tools",
+  "title": "포인터 단자",
+  "tag": "동글",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 4,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ },
+ {
+  "id": "tools-05",
+  "tab": "tools",
+  "title": "마우스·키보드 및 단자",
+  "tag": "기기",
+  "guide": "",
+  "cmd": "",
+  "link": "",
+  "sort": 5,
+  "createdAt": "2026-12-22 15:40:00",
+  "updatedAt": "2026-12-22 15:40:00"
+ }
+];
+
+  var state = {
+    exec: '', items: [], checks: {}, years: DEFAULT_YEARS.slice(), year: DEFAULT_YEAR,
+    tab: 'new', filter: 'all', queue: [], sync: 'local', lastSync: 0, open: {}
+  };
+  var editor = { mode: 'add', id: null, tab: 'new' };
+  var flushing = false;
+  var confirmResolve = null;
+  var toastTimer = null;
+
+  /* ─────────────── 작은 도우미 ─────────────── */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function lsGet(key, fallback) { try { var raw = localStorage.getItem(key); return raw == null ? fallback : JSON.parse(raw); } catch (e) { return fallback; } }
+  function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  function nowStamp() {
+    var d = new Date();
+    function p(n) { return String(n).padStart(2, '0'); }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function minuteLabel(ts) {
+    var d = new Date(ts);
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function uniqueYears(arr) {
+    var set = {}, out = [];
+    (arr || []).forEach(function (y) { var s = String(y == null ? '' : y).trim(); if (/^\d{4}$/.test(s)) set[s] = true; });
+    Object.keys(set).sort().forEach(function (y) { out.push(y); });
+    return out;
+  }
+  function cleanId(raw) { return String(raw == null ? '' : raw).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); }
+  function normalizeItem(o) {
+    o = o || {};
+    var tab = (o.tab === 'new' || o.tab === 'end' || o.tab === 'tools') ? o.tab : 'new';
+    return {
+      id: cleanId(o.id), tab: tab, title: String(o.title == null ? '' : o.title),
+      tag: String(o.tag == null ? '' : o.tag), guide: String(o.guide == null ? '' : o.guide),
+      cmd: String(o.cmd == null ? '' : o.cmd), link: String(o.link == null ? '' : o.link),
+      sort: Number(o.sort) || 0, createdAt: String(o.createdAt || ''), updatedAt: String(o.updatedAt || '')
+    };
+  }
+  function serializeItem(it) {
+    return { id: it.id, tab: it.tab, title: it.title, tag: it.tag || '', guide: it.guide || '', cmd: it.cmd || '', link: it.link || '', sort: Number(it.sort) || 0, createdAt: it.createdAt || '', updatedAt: it.updatedAt || '' };
+  }
+  function serializeItems() { return state.items.map(serializeItem); }
+  function normalizeChecks(raw) {
+    var out = {};
+    if (Array.isArray(raw)) {
+      raw.forEach(function (c) {
+        if (!c) return;
+        var y = String(c.year == null ? '' : c.year).trim(), id = cleanId(c.itemId);
+        if (!y || !id) return;
+        (out[y] = out[y] || {})[id] = String(c.checkedAt || '');
+      });
+    } else if (raw && typeof raw === 'object') {
+      Object.keys(raw).forEach(function (y) {
+        var v = raw[y];
+        if (Array.isArray(v)) { out[y] = {}; v.forEach(function (id) { out[y][cleanId(id)] = ''; }); }
+        else if (v && typeof v === 'object') { out[y] = {}; Object.keys(v).forEach(function (id) { out[y][cleanId(id)] = String(v[id] || ''); }); }
+      });
+    }
+    return out;
+  }
+  function serializeChecks() {
+    var rows = [];
+    Object.keys(state.checks).forEach(function (y) {
+      Object.keys(state.checks[y] || {}).forEach(function (id) { rows.push({ year: y, itemId: id, checkedAt: state.checks[y][id] || '' }); });
+    });
+    return rows;
+  }
+
+  /* ─────────────── 저장·상태 ─────────────── */
+  function persistItems() { lsSet(LS.items, serializeItems()); }
+  function persistChecks() { lsSet(LS.checks, state.checks); }
+  function persistQueue() { lsSet(LS.queue, state.queue); }
+  function persistAll() {
+    persistItems(); persistChecks();
+    lsSet(LS.years, state.years); lsSet(LS.year, state.year); lsSet(LS.tab, state.tab); lsSet(LS.filter, state.filter);
+  }
+
+  function loadLocal() {
+    state.exec = String(lsGet(LS.exec, '') || '');
+    var rawItems = lsGet(LS.items, null);
+    var list = (Array.isArray(rawItems) && rawItems.length ? rawItems : clone(SEED_ITEMS)).map(normalizeItem).filter(function (x) { return x.id && x.title; });
+    state.items = list;
+    state.checks = normalizeChecks(lsGet(LS.checks, {}));
+    state.years = uniqueYears(DEFAULT_YEARS.concat(lsGet(LS.years, []), Object.keys(state.checks)));
+    var savedYear = String(lsGet(LS.year, '') || '');
+    state.year = state.years.indexOf(savedYear) >= 0 ? savedYear : (state.years.indexOf(DEFAULT_YEAR) >= 0 ? DEFAULT_YEAR : state.years[0]);
+    var savedTab = String(lsGet(LS.tab, '') || '');
+    state.tab = TABS.some(function (t) { return t.key === savedTab; }) ? savedTab : 'new';
+    var savedFilter = String(lsGet(LS.filter, '') || '');
+    state.filter = ['all', 'todo', 'done'].indexOf(savedFilter) >= 0 ? savedFilter : 'all';
+    state.queue = Array.isArray(lsGet(LS.queue, [])) ? lsGet(LS.queue, []).filter(Boolean) : [];
+    state.lastSync = Number(lsGet(LS.lastSync, 0)) || 0;
+    state.sync = state.exec ? (state.queue.length ? 'offline' : 'pending') : 'local';
+  }
+
+  function parseHashExec() {
+    var raw = String(location.hash || '').replace(/^#/, '');
+    if (!raw) return '';
+    var parts = raw.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var idx = parts[i].indexOf('=');
+      if (idx < 0) continue;
+      var k = parts[i].slice(0, idx);
+      if (k !== 's' && k !== 'exec') continue;
+      var v = parts[i].slice(idx + 1);
+      try { v = decodeURIComponent(v); } catch (e) {}
+      v = v.trim();
+      if (/^https?:\/\//i.test(v)) return v;
+    }
+    return '';
+  }
+
+  /* ─────────────── 서버 통신 ─────────────── */
+  function apiUrl(extra) {
+    if (!state.exec) return '';
+    return state.exec + (state.exec.indexOf('?') >= 0 ? '&' : '?') + extra;
+  }
+  function apiGet() {
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 20000);
+    return fetch(apiUrl('t=' + Date.now()), { method: 'GET', redirect: 'follow', cache: 'no-store', signal: ctrl.signal })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (data) { if (!data || data.ok !== true) throw new Error((data && data.error) || 'server error'); return data; })
+      .finally(function () { clearTimeout(timer); });
+  }
+  function apiPost(payload) {
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 20000);
+    return fetch(state.exec, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctrl.signal })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (data) { if (!data || data.ok !== true) throw new Error((data && data.error) || 'server error'); return data; })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function setSync(s) { state.sync = s; renderSync(); }
+
+  function queueOp(op) {
+    if (!state.exec) return Promise.resolve();
+    state.queue.push(op); persistQueue();
+    return flushQueue();
+  }
+
+  function flushQueue() {
+    if (flushing || !state.exec || !state.queue.length) return Promise.resolve();
+    flushing = true;
+    function next() {
+      if (!state.queue.length) return Promise.resolve();
+      return apiPost(state.queue[0]).then(function () {
+        state.queue.shift(); persistQueue();
+        return next();
+      }, function (err) { console.warn('sync op failed', err); return Promise.reject(err); });
+    }
+    return next().then(function () {
+      flushing = false;
+      if (state.sync !== 'ok') setSync('ok');
+      renderSync();
+    }, function () {
+      flushing = false;
+      setSync('offline');
+    });
+  }
+
+  function fullSync() {
+    if (!state.exec) { state.sync = 'local'; renderSync(); return Promise.resolve(false); }
+    if (state.sync !== 'offline') setSync('syncing');
+    return flushQueue().then(function () {
+      if (state.queue.length) { setSync('offline'); return false; }
+      return apiGet().then(function (data) {
+        var serverItems = Array.isArray(data.items) ? data.items.map(normalizeItem).filter(function (x) { return x.id && x.title; }) : [];
+        var pushed = false;
+        if (!serverItems.length && state.items.length && !data.error) {
+          return apiPost({ action: 'saveAll', items: serializeItems(), checks: serializeChecks() }).then(function () {
+            pushed = true;
+            return applyServer(data, true);
+          });
+        }
+        return applyServer(data, false);
+      });
+    }).then(function (ok) {
+      if (ok === false) return false;
+      state.lastSync = Date.now(); lsSet(LS.lastSync, state.lastSync);
+      setSync('ok'); persistAll(); render();
+      return true;
+    }).catch(function (err) {
+      console.warn('sync failed', err);
+      setSync('offline');
+      return false;
+    });
+  }
+
+  function applyServer(data, pushed) {
+    var serverItems = Array.isArray(data.items) ? data.items.map(normalizeItem).filter(function (x) { return x.id && x.title; }) : [];
+    if (serverItems.length) state.items = serverItems;
+    if (!pushed) state.checks = normalizeChecks(data.checks);
+    var yearsFromServer = Array.isArray(data.years) ? data.years : [];
+    state.years = uniqueYears(DEFAULT_YEARS.concat(state.years, yearsFromServer, Object.keys(state.checks)));
+    if (state.years.indexOf(state.year) < 0) state.year = state.years.indexOf(DEFAULT_YEAR) >= 0 ? DEFAULT_YEAR : state.years[0];
+    return true;
+  }
+
+  /* ─────────────── 데이터 변경 ─────────────── */
+  function isChecked(id, year) { var y = year || state.year; return !!(state.checks[y] && state.checks[y][id]); }
+  function tabItems(tab) {
+    return state.items.filter(function (it) { return it.tab === (tab || state.tab); }).sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
+  }
+
+  function toggleCheck(id) {
+    var year = state.year;
+    var map = state.checks[year] || (state.checks[year] = {});
+    var willCheck = !map[id];
+    if (willCheck) map[id] = nowStamp(); else delete map[id];
+    if (!Object.keys(map).length) delete state.checks[year];
+    persistChecks(); render();
+    queueOp({ action: 'toggleCheck', year: year, itemId: id, checked: willCheck });
+  }
+
+  function saveItem(payload, isNew) {
+    var item;
+    if (isNew) {
+      var maxSort = 0;
+      tabItems(payload.tab).forEach(function (x) { if ((x.sort || 0) > maxSort) maxSort = x.sort || 0; });
+      var nid = 'i_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      item = normalizeItem({ id: nid, tab: payload.tab, title: payload.title, tag: payload.tag, guide: payload.guide, cmd: payload.cmd, link: payload.link, sort: maxSort + 1, createdAt: nowStamp(), updatedAt: nowStamp() });
+      state.items.push(item);
+      state.open[item.id] = true;
+    } else {
+      var cur = null;
+      for (var i = 0; i < state.items.length; i++) { if (state.items[i].id === payload.id) { cur = state.items[i]; break; } }
+      if (!cur) return Promise.resolve(null);
+      var moved = cur.tab !== payload.tab;
+      cur.tab = payload.tab; cur.title = payload.title; cur.tag = payload.tag || '';
+      cur.guide = payload.guide || ''; cur.cmd = payload.cmd || ''; cur.link = payload.link || '';
+      cur.updatedAt = nowStamp();
+      if (moved) {
+        var maxS = 0;
+        tabItems(payload.tab).forEach(function (x) { if (x.id !== cur.id && (x.sort || 0) > maxS) maxS = x.sort || 0; });
+        cur.sort = maxS + 1;
+      }
+      item = cur;
+    }
+    persistItems(); render();
+    return queueOp({ action: 'upsertItem', item: serializeItem(item) }).then(function () { return item; });
+  }
+
+  function reorderItem(id, dir) {
+    var cur = null;
+    for (var i = 0; i < state.items.length; i++) { if (state.items[i].id === id) { cur = state.items[i]; break; } }
+    if (!cur) return;
+    var list = tabItems(cur.tab);
+    var idx = -1;
+    for (var j = 0; j < list.length; j++) { if (list[j].id === id) { idx = j; break; } }
+    var swap = idx + dir;
+    if (idx < 0 || swap < 0 || swap >= list.length) return;
+    var tmp = list[idx]; list[idx] = list[swap]; list[swap] = tmp;
+    list.forEach(function (it, k) { it.sort = k + 1; });
+    persistItems(); render();
+    queueOp({ action: 'saveAll', items: serializeItems() });
+    updateOrderInfo();
+    toast(dir < 0 ? '한 칸 위로 옮겼어요' : '한 칸 아래로 옮겼어요');
+  }
+
+  function deleteItem(id) {
+    state.items = state.items.filter(function (it) { return it.id !== id; });
+    Object.keys(state.checks).forEach(function (y) { if (state.checks[y]) delete state.checks[y][id]; });
+    delete state.open[id];
+    persistAll(); render();
+    return queueOp({ action: 'deleteItem', id: id });
+  }
+
+  function resetYear(year) {
+    delete state.checks[year];
+    persistChecks(); render();
+    return queueOp({ action: 'resetYear', year: year });
+  }
+
+  /* ─────────────── 가이드 렌더링 ─────────────── */
+  function inlineMd(s) {
+    return s
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, t, u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + t + ' ↗</a>'; })
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+  function renderGuide(text) {
+    var lines = String(text || '').replace(/\r/g, '').split('\n');
+    var out = [], para = [];
+    function flush() { if (para.length) { out.push('<p class="g-p">' + inlineMd(esc(para.join(' '))) + '</p>'); para = []; } }
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { flush(); return; }
+      if (/^##\s+/.test(line)) { flush(); out.push('<div class="g-h">' + inlineMd(esc(line.replace(/^##\s+/, ''))) + '</div>'); return; }
+      if (/^[-•]\s+/.test(line)) { flush(); out.push('<div class="g-li">' + inlineMd(esc(line.replace(/^[-•]\s+/, ''))) + '</div>'); return; }
+      if (/^\d+[).]\s+/.test(line)) { flush(); out.push('<div class="g-li step">' + inlineMd(esc(line)) + '</div>'); return; }
+      para.push(line);
+    });
+    flush();
+    return out.join('');
+  }
+  function tagClass(tag) { return TAG_STYLE[String(tag || '').trim()] || 't-gray'; }
+
+  /* ─────────────── 목록 그리기 ─────────────── */
+  function bodyHtml(it) {
+    var parts = [];
+    if (it.guide && it.guide.trim()) parts.push('<div class="guide">' + renderGuide(it.guide) + '</div>');
+    var cmds = String(it.cmd || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (cmds.length) {
+      parts.push('<div class="cmds">' + cmds.map(function (c) {
+        return '<div class="cmd"><code>' + esc(c) + '</code><button type="button" class="copy-btn" data-copy="' + esc(c) + '">복사</button></div>';
+      }).join('') + '</div>');
+    }
+    var link = String(it.link || '').trim();
+    if (/^https?:\/\//i.test(link)) {
+      var host = link;
+      try { host = new URL(link).hostname; } catch (e) {}
+      parts.push('<a class="link-btn" href="' + esc(link) + '" target="_blank" rel="noopener"><span>🔗 ' + esc(host) + '</span><span class="arrow">↗</span></a>');
+    }
+    if (!parts.length) {
+      parts.push('<div class="guide-empty">아직 등록된 가이드가 없어요. <button type="button" class="linkish" data-act="edit" data-id="' + esc(it.id) + '">내용 추가하기</button></div>');
+    }
+    parts.push('<div class="row-actions"><button type="button" class="mini" data-act="edit" data-id="' + esc(it.id) + '">수정</button><button type="button" class="mini danger" data-act="del" data-id="' + esc(it.id) + '">삭제</button></div>');
+    return '<div class="row-body"><div class="row-body-inner"><div class="row-body-pad">' + parts.join('') + '</div></div></div>';
+  }
+
+  function rowHtml(it) {
+    var done = isChecked(it.id);
+    var open = !!state.open[it.id];
+    var tag = it.tag ? '<span class="tag ' + tagClass(it.tag) + '">' + esc(it.tag) + '</span>' : '';
+    return '<div class="row' + (done ? ' done' : '') + (open ? ' open' : '') + '" data-id="' + esc(it.id) + '">' +
+      '<div class="row-main">' +
+        '<button type="button" class="check" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" aria-label="' + esc(it.title) + ' 완료" data-id="' + esc(it.id) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
+        '</button>' +
+        '<button type="button" class="row-open" aria-expanded="' + (open ? 'true' : 'false') + '" data-id="' + esc(it.id) + '">' +
+          '<span class="title-text">' + esc(it.title) + '</span>' + tag +
+          '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+        '</button>' +
+      '</div>' +
+      bodyHtml(it) +
+    '</div>';
+  }
+
+  function renderList() {
+    var listEl = $('list'), emptyEl = $('emptyState');
+    var all = tabItems();
+    var items = all.filter(function (it) {
+      if (state.filter === 'todo') return !isChecked(it.id);
+      if (state.filter === 'done') return isChecked(it.id);
+      return true;
+    });
+    if (!items.length) {
+      listEl.innerHTML = ''; listEl.hidden = true; emptyEl.hidden = false;
+      if (!all.length) emptyEl.innerHTML = '아직 항목이 없어요.<br>+ 항목 추가로 만들어 보세요.';
+      else if (state.filter === 'done') emptyEl.innerHTML = '아직 완료한 항목이 없어요.';
+      else emptyEl.innerHTML = '<b>남은 항목이 없어요!</b><br>이 탭은 모두 끝냈어요.';
+      return;
+    }
+    emptyEl.hidden = true; listEl.hidden = false;
+    listEl.innerHTML = items.map(rowHtml).join('');
+  }
+
+  function renderTabs() {
+    document.querySelectorAll('#tabs .tab').forEach(function (btn) {
+      var on = btn.getAttribute('data-tab') === state.tab;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function renderSeason() {
+    var meta = TABS.filter(function (t) { return t.key === state.tab; })[0] || TABS[0];
+    $('seasonDate').textContent = meta.date;
+    $('seasonDesc').textContent = meta.desc;
+  }
+  function renderYearSelect() {
+    var sel = $('yearSelect');
+    var html = state.years.map(function (y) { return '<option value="' + esc(y) + '">' + esc(y) + '년</option>'; }).join('');
+    html += '<option value="__add">＋ 새 연도 추가</option>';
+    sel.innerHTML = html;
+    sel.value = state.year;
+  }
+  function renderProgress() {
+    var all = tabItems();
+    var done = all.filter(function (it) { return isChecked(it.id); }).length;
+    var total = all.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('doneCount').textContent = String(done);
+    $('totalCount').textContent = String(total);
+    $('progressPct').textContent = pct + '%';
+    $('barFill').style.width = pct + '%';
+    $('progressBar').setAttribute('aria-valuenow', String(pct));
+    $('progressCard').classList.toggle('complete', total > 0 && done === total);
+    $('cntAll').textContent = String(total);
+    $('cntTodo').textContent = String(total - done);
+    $('cntDone').textContent = String(done);
+  }
+  function renderChips() {
+    document.querySelectorAll('#chips .chip').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-filter') === state.filter); });
+  }
+  function syncLabel() {
+    if (!state.exec) return { cls: 'local', label: '이 기기에만 저장 중 · 설정(⚙)에서 시트를 연결할 수 있어요' };
+    if (state.sync === 'ok') return { cls: 'ok', label: '구글 시트와 동기화됨' + (state.lastSync ? ' · 마지막 ' + minuteLabel(state.lastSync) : '') };
+    if (state.sync === 'syncing' || state.sync === 'pending') return { cls: 'syncing', label: '동기화 중…' };
+    return { cls: 'offline', label: state.queue.length ? ('오프라인 · 변경 ' + state.queue.length + '건 대기 중 (연결되면 자동 전송)') : '오프라인 · 연결되면 자동으로 동기화돼요' };
+  }
+  function renderSync() {
+    var info = syncLabel();
+    $('syncDot').className = 'sync-dot ' + info.cls;
+    $('syncText').textContent = info.label;
+  }
+  function render() {
+    renderTabs(); renderSeason(); renderYearSelect(); renderProgress(); renderChips(); renderList(); renderSync();
+    if (!$('settingsOverlay').hidden) renderSettings();
+  }
+
+  /* ─────────────── 오버레이·확인창 ─────────────── */
+  function showOverlay(id) { $(id).hidden = false; document.body.classList.add('no-scroll'); }
+  function hideOverlay(id) {
+    $(id).hidden = true;
+    if (!document.querySelector('.overlay:not([hidden])')) document.body.classList.remove('no-scroll');
+  }
+  function confirmDialog(opts) {
+    return new Promise(function (resolve) {
+      confirmResolve = resolve;
+      $('confirmTitle').textContent = opts.title || '확인';
+      $('confirmMsg').textContent = opts.message || '';
+      var ok = $('confirmOkBtn');
+      ok.textContent = opts.okLabel || '확인';
+      ok.classList.toggle('danger-solid', !!opts.danger);
+      ok.classList.toggle('primary', !opts.danger);
+      $('confirmCancelBtn').textContent = opts.cancelLabel || '취소';
+      showOverlay('confirmOverlay');
+    });
+  }
+  function closeConfirm(ok) {
+    hideOverlay('confirmOverlay');
+    var r = confirmResolve; confirmResolve = null;
+    if (r) r(!!ok);
+  }
+
+  /* ─────────────── 복사 ─────────────── */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function handleCopyButton(btn, text) {
+    copyText(text).then(function (ok) {
+      if (ok) {
+        var orig = btn.textContent;
+        btn.textContent = '복사됨 ✓'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
+        toast('명령어를 복사했어요');
+      } else {
+        toast('복사에 실패했어요. 직접 선택해 복사해 주세요.');
+      }
+    });
+  }
+
+  /* ─────────────── 아코디언 ─────────────── */
+  function toggleOpen(id) {
+    var row = document.querySelector('.row[data-id="' + id + '"]');
+    if (!row) return;
+    var willOpen = !row.classList.contains('open');
+    row.classList.toggle('open', willOpen);
+    var btn = row.querySelector('.row-open');
+    if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    if (willOpen) state.open[id] = true; else delete state.open[id];
+  }
+
+  /* ─────────────── 항목 편집 시트 ─────────────── */
+  function renderEditorTab() {
+    document.querySelectorAll('#fTabSeg .seg-btn').forEach(function (b) {
+      var on = b.getAttribute('data-etab') === editor.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function updateOrderInfo() {
+    if (editor.mode !== 'edit' || !editor.id) return;
+    var cur = null;
+    for (var i = 0; i < state.items.length; i++) { if (state.items[i].id === editor.id) { cur = state.items[i]; break; } }
+    if (!cur) return;
+    var list = tabItems(cur.tab);
+    var idx = -1;
+    for (var j = 0; j < list.length; j++) { if (list[j].id === editor.id) { idx = j; break; } }
+    $('orderPos').textContent = (idx + 1) + ' / ' + list.length;
+    $('moveUpBtn').disabled = idx <= 0;
+    $('moveDownBtn').disabled = idx >= list.length - 1;
+  }
+  function openItemSheet(id) {
+    var tags = {}, list = [];
+    state.items.forEach(function (x) { var t = String(x.tag || '').trim(); if (t && !tags[t]) { tags[t] = true; list.push(t); } });
+    list.sort();
+    $('tagList').innerHTML = list.map(function (t) { return '<option value="' + esc(t) + '"></option>'; }).join('');
+
+    if (id) {
+      var it = null;
+      for (var i = 0; i < state.items.length; i++) { if (state.items[i].id === id) { it = state.items[i]; break; } }
+      if (!it) return;
+      editor = { mode: 'edit', id: it.id, tab: it.tab };
+      $('itemSheetTitle').textContent = '항목 수정';
+      $('fTitle').value = it.title;
+      $('fTag').value = it.tag || '';
+      $('fGuide').value = it.guide || '';
+      $('fCmd').value = it.cmd || '';
+      $('fLink').value = it.link || '';
+      $('orderRow').hidden = false;
+      $('itemDeleteBtn').hidden = false;
+      updateOrderInfo();
+    } else {
+      editor = { mode: 'add', id: null, tab: state.tab };
+      $('itemSheetTitle').textContent = '항목 추가';
+      $('fTitle').value = ''; $('fTag').value = ''; $('fGuide').value = ''; $('fCmd').value = ''; $('fLink').value = '';
+      $('orderRow').hidden = true;
+      $('itemDeleteBtn').hidden = true;
+    }
+    renderEditorTab();
+    showOverlay('itemOverlay');
+    setTimeout(function () { try { $('fTitle').focus(); } catch (e) {} }, 60);
+  }
+  function saveEditor() {
+    var title = $('fTitle').value.trim();
+    if (!title) { toast('제목을 입력해 주세요'); $('fTitle').focus(); return; }
+    var link = $('fLink').value.trim();
+    if (link && !/^https?:\/\//i.test(link)) { toast('참고 링크는 https:// 로 시작해야 해요'); $('fLink').focus(); return; }
+    var payload = {
+      id: editor.mode === 'edit' ? editor.id : null,
+      tab: editor.tab,
+      title: title,
+      tag: $('fTag').value.trim(),
+      guide: $('fGuide').value.replace(/\r/g, '').trim(),
+      cmd: $('fCmd').value.replace(/\r/g, '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean).join('\n'),
+      link: link
+    };
+    var wasAdd = editor.mode === 'add';
+    hideOverlay('itemOverlay');
+    saveItem(payload, wasAdd).then(function () { toast(wasAdd ? '항목을 추가했어요' : '수정한 내용을 저장했어요'); });
+  }
+  function confirmDelete(id) {
+    var it = null;
+    for (var i = 0; i < state.items.length; i++) { if (state.items[i].id === id) { it = state.items[i]; break; } }
+    if (!it) return Promise.resolve(false);
+    return confirmDialog({ title: '항목을 삭제할까요?', message: '‘' + it.title + '’ 항목과 모든 연도의 체크가 함께 지워져요. 되돌릴 수 없어요.', okLabel: '삭제', danger: true })
+      .then(function (ok) {
+        if (!ok) return false;
+        return deleteItem(id).then(function () { toast('항목을 삭제했어요'); return true; });
+      });
+  }
+
+  /* ─────────────── 설정 ─────────────── */
+  function buildHashLink() {
+    var base = String(location.href).split('#')[0];
+    if (!state.exec) return base;
+    return base + '#s=' + encodeURIComponent(state.exec);
+  }
+  function renderSettings() {
+    var info = syncLabel();
+    $('setDot').className = 'sync-dot ' + info.cls;
+    $('setStatusText').textContent = info.label;
+    var execInput = $('execInput');
+    if (document.activeElement !== execInput) execInput.value = state.exec || '';
+    $('hashLinkInput').value = buildHashLink();
+    $('resetYearBtn').textContent = state.year + '년 체크만 초기화';
+    $('syncNowBtn').disabled = !state.exec;
+    $('appVersion').textContent = 'v' + APP_VERSION;
+  }
+  function openSettings() { renderSettings(); showOverlay('settingsOverlay'); }
+
+  function saveExecFromInput() {
+    var v = $('execInput').value.trim();
+    if (!/^https?:\/\//i.test(v) || v.indexOf('exec') < 0) {
+      toast('https:// 로 시작하는 Apps Script /exec 주소를 넣어 주세요');
+      $('execInput').focus();
+      return;
+    }
+    state.exec = v; lsSet(LS.exec, v);
+    toast('연결 주소를 저장했어요. 불러오는 중…');
+    renderSettings();
+    fullSync().then(function (ok) {
+      if (ok) toast('구글 시트와 연결됐어요');
+      else toast('주소는 저장했지만 지금은 연결되지 않아요 (오프라인 저장됨)');
+      renderSettings();
+    });
+  }
+
+  function confirmResetYear() {
+    var year = state.year;
+    var n = Object.keys(state.checks[year] || {}).length;
+    if (!n) { toast(year + '년에 체크된 항목이 없어요'); return; }
+    confirmDialog({ title: year + '년 체크만 초기화할까요?', message: '항목과 가이드는 그대로 남고, ' + year + '년의 체크 표시 ' + n + '개만 지워요.', okLabel: '계속' })
+      .then(function (ok1) {
+        if (!ok1) return;
+        return confirmDialog({ title: '한 번 더 확인할게요', message: '정말 ' + year + '년 체크 ' + n + '개를 모두 지울까요? 되돌릴 수 없어요.', okLabel: '초기화', danger: true })
+          .then(function (ok2) {
+            if (!ok2) return;
+            return resetYear(year).then(function () { renderSettings(); toast(year + '년 체크를 초기화했어요'); });
+          });
+      });
+  }
+  function confirmResetAll() {
+    confirmDialog({ title: '이 기기 데이터를 초기화할까요?', message: '이 기기에 저장된 연결 주소·목록·체크가 지워지고 처음 상태로 돌아가요. 구글 시트의 데이터는 그대로예요.', okLabel: '초기화', danger: true })
+      .then(function (ok) {
+        if (!ok) return;
+        Object.keys(LS).forEach(function (k) { try { localStorage.removeItem(LS[k]); } catch (e) {} });
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        location.reload();
+      });
+  }
+
+  function exportJson() {
+    var data = { app: 'school-pc-checklist', version: APP_VERSION, exportedAt: new Date().toISOString(), year: state.year, years: state.years, items: serializeItems(), checks: serializeChecks() };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'school-pc-checklist-backup-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    toast('JSON 백업 파일을 내려받았어요');
+  }
+
+  function importJsonFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var data = null;
+      try { data = JSON.parse(String(reader.result || '')); } catch (e) { toast('JSON 파일을 읽을 수 없어요'); return; }
+      var items = Array.isArray(data && data.items) ? data.items.map(normalizeItem).filter(function (x) { return x.id && x.title; }) : [];
+      if (!items.length) { toast('가져올 항목이 없어요'); return; }
+      confirmDialog({ title: '백업으로 덮어쓸까요?', message: '지금 목록과 체크가 백업 파일 내용(' + items.length + '개 항목)으로 바뀌어요.', okLabel: '불러오기', danger: true })
+        .then(function (ok) {
+          if (!ok) return;
+          state.items = items;
+          state.checks = normalizeChecks(data.checks);
+          state.years = uniqueYears(DEFAULT_YEARS.concat(state.years, Array.isArray(data.years) ? data.years : [], Object.keys(state.checks)));
+          if (state.years.indexOf(state.year) < 0) state.year = state.years.indexOf(DEFAULT_YEAR) >= 0 ? DEFAULT_YEAR : state.years[0];
+          state.open = {};
+          persistAll(); render();
+          toast('백업을 불러왔어요');
+          queueOp({ action: 'saveAll', items: serializeItems(), checks: serializeChecks() });
+        });
+    };
+    reader.readAsText(file);
+  }
+
+  /* ─────────────── 연도 추가 ─────────────── */
+  function openYearOverlay() {
+    $('newYearInput').value = '';
+    showOverlay('yearOverlay');
+    setTimeout(function () { try { $('newYearInput').focus(); } catch (e) {} }, 60);
+  }
+  function addYearFromInput() {
+    var y = $('newYearInput').value.trim();
+    if (!/^\d{4}$/.test(y) || Number(y) < 2000 || Number(y) > 2100) { toast('연도를 4자리 숫자로 입력해 주세요 (예: 2029)'); return; }
+    if (state.years.indexOf(y) >= 0) { toast(y + '년은 이미 있어요'); return; }
+    state.years = uniqueYears(state.years.concat([y]));
+    state.year = y;
+    lsSet(LS.years, state.years); lsSet(LS.year, y);
+    hideOverlay('yearOverlay');
+    render();
+    toast(y + '년을 추가했어요');
+  }
+
+  /* ─────────────── 이벤트 연결 ─────────────── */
+  function bindEvents() {
+    $('tabs').addEventListener('click', function (e) {
+      var btn = e.target.closest('.tab');
+      if (!btn) return;
+      state.tab = btn.getAttribute('data-tab'); lsSet(LS.tab, state.tab); render();
+    });
+    $('chips').addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      state.filter = btn.getAttribute('data-filter'); lsSet(LS.filter, state.filter); render();
+    });
+    $('yearSelect').addEventListener('change', function () {
+      var v = $('yearSelect').value;
+      if (v === '__add') { $('yearSelect').value = state.year; openYearOverlay(); return; }
+      if (state.years.indexOf(v) < 0) return;
+      state.year = v; lsSet(LS.year, v); render();
+    });
+    $('settingsBtn').addEventListener('click', openSettings);
+    $('addFab').addEventListener('click', function () { openItemSheet(null); });
+
+    $('list').addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      if (btn.classList.contains('check')) { if (id) toggleCheck(id); return; }
+      if (btn.classList.contains('row-open')) { if (id) toggleOpen(id); return; }
+      if (btn.classList.contains('copy-btn')) { handleCopyButton(btn, btn.getAttribute('data-copy') || ''); return; }
+      var act = btn.getAttribute('data-act');
+      if (act === 'edit' && id) openItemSheet(id);
+      if (act === 'del' && id) confirmDelete(id);
+    });
+
+    document.querySelectorAll('.overlay').forEach(function (ov) {
+      ov.addEventListener('click', function (e) {
+        if (e.target !== ov) return;
+        if (ov.id === 'confirmOverlay') closeConfirm(false); else hideOverlay(ov.id);
+      });
+    });
+    document.querySelectorAll('[data-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () { hideOverlay(btn.getAttribute('data-close')); });
+    });
+
+    $('itemSaveBtn').addEventListener('click', saveEditor);
+    $('fTabSeg').addEventListener('click', function (e) {
+      var btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      editor.tab = btn.getAttribute('data-etab'); renderEditorTab();
+    });
+    $('moveUpBtn').addEventListener('click', function () { if (editor.id) reorderItem(editor.id, -1); });
+    $('moveDownBtn').addEventListener('click', function () { if (editor.id) reorderItem(editor.id, 1); });
+    $('itemDeleteBtn').addEventListener('click', function () {
+      if (!editor.id) return;
+      var id = editor.id;
+      confirmDelete(id).then(function (done) { if (done) hideOverlay('itemOverlay'); });
+    });
+
+    $('saveExecBtn').addEventListener('click', saveExecFromInput);
+    $('syncNowBtn').addEventListener('click', function () {
+      fullSync().then(function (ok) { toast(ok ? '동기화했어요' : '지금은 연결되지 않아요'); renderSettings(); });
+    });
+    $('copyHashBtn').addEventListener('click', function () {
+      copyText(buildHashLink()).then(function (ok) { toast(ok ? '연결 주소를 복사했어요' : '복사에 실패했어요'); });
+    });
+    $('exportBtn').addEventListener('click', exportJson);
+    $('importBtn').addEventListener('click', function () { $('importFile').click(); });
+    $('importFile').addEventListener('change', function () {
+      var f = $('importFile').files && $('importFile').files[0];
+      $('importFile').value = '';
+      importJsonFile(f);
+    });
+    $('resetYearBtn').addEventListener('click', confirmResetYear);
+    $('resetAllBtn').addEventListener('click', confirmResetAll);
+    $('confirmCancelBtn').addEventListener('click', function () { closeConfirm(false); });
+    $('confirmOkBtn').addEventListener('click', function () { closeConfirm(true); });
+
+    $('yearAddBtn').addEventListener('click', addYearFromInput);
+    $('newYearInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addYearFromInput(); } });
+    $('fTitle').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('fTag').focus(); } });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('confirmOverlay').hidden) { closeConfirm(false); return; }
+      if (!$('yearOverlay').hidden) { hideOverlay('yearOverlay'); return; }
+      if (!$('itemOverlay').hidden) { hideOverlay('itemOverlay'); return; }
+      if (!$('settingsOverlay').hidden) { hideOverlay('settingsOverlay'); return; }
+    });
+
+    window.addEventListener('online', function () { if (state.exec && state.queue.length) fullSync(); });
+    setInterval(function () { if (state.exec && state.queue.length && !flushing) flushQueue(); }, 60000);
+  }
+
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+  }
+
+  function init() {
+    loadLocal();
+    var hashExec = parseHashExec();
+    if (hashExec && hashExec !== state.exec) { state.exec = hashExec; lsSet(LS.exec, hashExec); }
+    bindEvents();
+    render();
+    registerSW();
+    if (state.exec) fullSync();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  /* 검증용 훅 (읽기 전용) */
+  window.__SPC__ = {
+    getState: function () { return { exec: state.exec, items: state.items, checks: state.checks, years: state.years, year: state.year, tab: state.tab, filter: state.filter, queue: state.queue, sync: state.sync, lastSync: state.lastSync }; },
+    version: APP_VERSION
+  };
+})();
+</script>
+</body>
+</html>
